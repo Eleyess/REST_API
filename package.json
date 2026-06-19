@@ -1,0 +1,15 @@
+{
+  "name": "rest-api-full-stack",
+  "version": "1.0.0",
+  "description": "Full-stack REST API with React frontend",
+  "main": "backend/server.js",
+  "scripts": {
+    "start": "node backend/server.js",
+    "dev": "node backend/server.js",
+    "build": "cd frontend/frontend && npm install && npm run build && cd ../../ && cp -r frontend/frontend/dist backend/public",
+    "postinstall": "cd backend && npm install && cd ../frontend/frontend && npm install"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
+}
