@@ -105,6 +105,18 @@ app.delete('/api/users/:id', async (req, res) => {
   }
 });
 
+// Route pour servir l'accueil du frontend
+app.get('/', (req, res) => {
+  res.sendFile(path.join(__dirname, 'public', 'index.html'));
+});
+
+// Servir les fichiers statiques de ton dossier public (le front buildé)
+app.use(express.static(path.join(__dirname, 'public')));
+
+// Rediriger toutes les autres requêtes vers l'index.html de ton front (pour le SPA)
+app.use((req, res) => {
+  res.sendFile(path.join(__dirname, 'public', 'index.html'));
+});
 
 // 4. Lancement du serveur Express
 const PORT = process.env.PORT || 5000;
